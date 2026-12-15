@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-2100-usa-phrma
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.phrmapharmarulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-2100-usa-phrma")
+  (:iri-base "https://itonami.cloud/ns/phrma-pharma-rule-catalog#")
+
+  (class :phrma-pharma-rule-catalog/PharmaRegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:phrma-pharma-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :phrma-pharma-rule-catalog/entityId)
+    (:required [:phrma-pharma-rule-catalog/entityId :phrma-pharma-rule-catalog/ruleCode :phrma-pharma-rule-catalog/ruleTitle :phrma-pharma-rule-catalog/ruleCategory :phrma-pharma-rule-catalog/effectiveDate :phrma-pharma-rule-catalog/revisionCount :phrma-pharma-rule-catalog/isEnforced])
+    (:invariant "Every PharmaRegulatoryRule must have at least one active RuleRevision; a rule without revisions is invalid.")
+    (:meaning "governor"))
+
+  (class :phrma-pharma-rule-catalog/MemberCompany
+    (:extends [:kotoba/Resource])
+    (:implements [:phrma-pharma-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :phrma-pharma-rule-catalog/entityId)
+    (:required [:phrma-pharma-rule-catalog/entityId :phrma-pharma-rule-catalog/companyName :phrma-pharma-rule-catalog/headquartersState :phrma-pharma-rule-catalog/membershipTier :phrma-pharma-rule-catalog/joinedDate :phrma-pharma-rule-catalog/annualRevenueUsd :phrma-pharma-rule-catalog/isActiveMember])
+    (:invariant "A MemberCompany cannot have open ComplianceObligations if isActiveMember is false; membership must be in good standing.")
+    (:meaning "validator"))
+
+  (class :phrma-pharma-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:phrma-pharma-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :phrma-pharma-rule-catalog/entityId)
+    (:required [:phrma-pharma-rule-catalog/entityId :phrma-pharma-rule-catalog/obligationCode :phrma-pharma-rule-catalog/obligationDescription :phrma-pharma-rule-catalog/dueDate :phrma-pharma-rule-catalog/severityLevel :phrma-pharma-rule-catalog/isFulfilled :phrma-pharma-rule-catalog/estimatedCostUsd])
+    (:invariant "An AuditEvidenceRecord linked to a ComplianceObligation must have reviewStatus of 'approved' before the obligation can be marked fulfilled.")
+    (:meaning "audit-ledger"))
+
+  (class :phrma-pharma-rule-catalog/AuditEvidenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:phrma-pharma-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :phrma-pharma-rule-catalog/entityId)
+    (:required [:phrma-pharma-rule-catalog/entityId :phrma-pharma-rule-catalog/evidenceType :phrma-pharma-rule-catalog/submissionDate :phrma-pharma-rule-catalog/documentUrl :phrma-pharma-rule-catalog/reviewStatus :phrma-pharma-rule-catalog/reviewerId :phrma-pharma-rule-catalog/isVerified])
+    (:invariant "A SanctionEvent of type 'expulsion' requires at least two prior unresolved sanctions for the same MemberCompany.")
+    (:meaning "enforcement"))
+
+  (class :phrma-pharma-rule-catalog/SanctionEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:phrma-pharma-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :phrma-pharma-rule-catalog/entityId)
+    (:required [:phrma-pharma-rule-catalog/entityId :phrma-pharma-rule-catalog/sanctionType :phrma-pharma-rule-catalog/issuedDate :phrma-pharma-rule-catalog/fineAmountUsd :phrma-pharma-rule-catalog/isResolved :phrma-pharma-rule-catalog/resolutionDate :phrma-pharma-rule-catalog/appealable])
+    (:invariant "Each RuleRevision must reference a supersedesRevisionId that is either null (initial) or an existing RuleRevision of the same parent PharmaR")
+    (:meaning "lineage"))
+
+  (class :phrma-pharma-rule-catalog/RuleRevision
+    (:extends [:kotoba/Resource])
+    (:implements [:phrma-pharma-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :phrma-pharma-rule-catalog/entityId)
+    (:required [:phrma-pharma-rule-catalog/entityId :phrma-pharma-rule-catalog/revisionNumber :phrma-pharma-rule-catalog/revisionDate :phrma-pharma-rule-catalog/changeSummary :phrma-pharma-rule-catalog/authorId :phrma-pharma-rule-catalog/isPubliclyAvailable :phrma-pharma-rule-catalog/supersedesRevisionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A specific revision or amendment to an existing PhRMA regulatory rule."))
+
+  (relation :phrma-pharma-rule-catalog/memberCompanyObligation
+    (:from :phrma-pharma-rule-catalog/MemberCompany)
+    (:to :phrma-pharma-rule-catalog/ComplianceObligation)
+    (:foreign-key :phrma-pharma-rule-catalog/entityId))
+
+  (relation :phrma-pharma-rule-catalog/obligationRule
+    (:from :phrma-pharma-rule-catalog/ComplianceObligation)
+    (:to :phrma-pharma-rule-catalog/PharmaRegulatoryRule)
+    (:foreign-key :phrma-pharma-rule-catalog/entityId))
+
+  (relation :phrma-pharma-rule-catalog/evidenceObligation
+    (:from :phrma-pharma-rule-catalog/AuditEvidenceRecord)
+    (:to :phrma-pharma-rule-catalog/ComplianceObligation)
+    (:foreign-key :phrma-pharma-rule-catalog/entityId))
+
+  (relation :phrma-pharma-rule-catalog/sanctionMemberCompany
+    (:from :phrma-pharma-rule-catalog/SanctionEvent)
+    (:to :phrma-pharma-rule-catalog/MemberCompany)
+    (:foreign-key :phrma-pharma-rule-catalog/entityId))
+
+  (relation :phrma-pharma-rule-catalog/revisionParentRule
+    (:from :phrma-pharma-rule-catalog/RuleRevision)
+    (:to :phrma-pharma-rule-catalog/PharmaRegulatoryRule)
+    (:foreign-key :phrma-pharma-rule-catalog/entityId))
+
+  (action :phrma-pharma-rule-catalog/register-new-rule
+    (:target :phrma-pharma-rule-catalog/PharmaRegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new PhRMA self-regulatory rule into the catalog with initial metadata and effective date."))
+
+  (action :phrma-pharma-rule-catalog/submit-compliance-evidence
+    (:target :phrma-pharma-rule-catalog/AuditEvidenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows a member company to submit documentary evidence demonstrating compliance with a specific obligation."))
+
+  (action :phrma-pharma-rule-catalog/issue-sanction
+    (:target :phrma-pharma-rule-catalog/SanctionEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a formal sanction or enforcement action against a member company for rule non-compliance."))
+
+  (action :phrma-pharma-rule-catalog/publish-rule-revision
+    (:target :phrma-pharma-rule-catalog/RuleRevision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new revision of an existing regulatory rule, superseding the prior version."))
+
+  (action :phrma-pharma-rule-catalog/mark-obligation-fulfilled
+    (:target :phrma-pharma-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance obligation as fulfilled after verified evidence has been reviewed and approved."))
+
+)
