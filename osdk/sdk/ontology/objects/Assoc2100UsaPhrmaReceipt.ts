@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
-import type { RuleRevision } from './RuleRevision.js';
+import type { Assoc2100UsaPhrmaSchemeEntry } from './Assoc2100UsaPhrmaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PharmaRegulatoryRule {
+export namespace Assoc2100UsaPhrmaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'revisionCount'
-    | 'ruleCategory'
-    | 'ruleCode'
-    | 'ruleTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly obligation: $SingleLinkAccessor<ComplianceObligation>;
-    readonly parentRule: $SingleLinkAccessor<RuleRevision>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc2100UsaPhrmaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace PharmaRegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace PharmaRegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionCount'
+     *   display name: 'ReceiptId'
      */
-    readonly revisionCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RootCid'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace PharmaRegulatoryRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PharmaRegulatoryRule, PharmaRegulatoryRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc2100UsaPhrmaReceipt, Assoc2100UsaPhrmaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PharmaRegulatoryRule.Props = keyof PharmaRegulatoryRule.Props,
-  > = $Osdk.Instance<PharmaRegulatoryRule, OPTIONS, K>;
+    K extends keyof Assoc2100UsaPhrmaReceipt.Props = keyof Assoc2100UsaPhrmaReceipt.Props,
+  > = $Osdk.Instance<Assoc2100UsaPhrmaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PharmaRegulatoryRule.Props = keyof PharmaRegulatoryRule.Props,
+    K extends keyof Assoc2100UsaPhrmaReceipt.Props = keyof Assoc2100UsaPhrmaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PharmaRegulatoryRule extends $ObjectTypeDefinition {
+export interface Assoc2100UsaPhrmaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PharmaRegulatoryRule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc2100UsaPhrmaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PharmaRegulatoryRule.ObjectSet;
-    props: PharmaRegulatoryRule.Props;
-    linksType: PharmaRegulatoryRule.Links;
-    strictProps: PharmaRegulatoryRule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PharmaRegulatoryRule';
-    description: 'A self-regulatory rule published by PhRMA governing pharmaceutical manufacturing, labeling, or promotion practices.';
-    displayName: 'PhRMA Regulatory Rule';
+    objectSet: Assoc2100UsaPhrmaReceipt.ObjectSet;
+    props: Assoc2100UsaPhrmaReceipt.Props;
+    linksType: Assoc2100UsaPhrmaReceipt.Links;
+    strictProps: Assoc2100UsaPhrmaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc2100UsaPhrmaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-2100-USA-PHRMA.';
+    displayName: 'ASSOC-2100-USA-PHRMA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface PharmaRegulatoryRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      obligation: $ObjectMetadata.Link<ComplianceObligation, false>;
-      parentRule: $ObjectMetadata.Link<RuleRevision, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc2100UsaPhrmaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface PharmaRegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface PharmaRegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'OntologyVerificationState'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionCount'
+       *   display name: 'ReceiptId'
        */
-      revisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RootCid'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'SchemeEntryId'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface PharmaRegulatoryRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PharmaRegulatoryRule';
+    rid: 'ri.Assoc2100UsaPhrmaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PharmaRegulatoryRule = {
+export const Assoc2100UsaPhrmaReceipt = {
   type: 'object',
-  apiName: 'PharmaRegulatoryRule',
+  apiName: 'Assoc2100UsaPhrmaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PharmaRegulatoryRule',
+    rid: 'ri.Assoc2100UsaPhrmaReceipt',
   },
-} satisfies PharmaRegulatoryRule & { internalDoNotUseMetadata: { rid: string } } as PharmaRegulatoryRule;
+} satisfies Assoc2100UsaPhrmaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc2100UsaPhrmaReceipt;
