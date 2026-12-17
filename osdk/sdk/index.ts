@@ -1,22 +1,16 @@
-export {
-  issueSanction,
-  markObligationFulfilled,
-  publishRuleRevision,
-  registerNewRule,
-  submitComplianceEvidence,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditEvidenceRecord,
-  ComplianceObligation,
-  MemberCompany,
-  PharmaRegulatoryRule,
-  RuleRevision,
-  SanctionEvent,
+  Assoc2100UsaPhrmaConceptNode,
+  Assoc2100UsaPhrmaCrosswalkEdge,
+  Assoc2100UsaPhrmaReceipt,
+  Assoc2100UsaPhrmaSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
